@@ -8,43 +8,38 @@
 <body>
     <h1>入力内容確認</h1>
     <?php
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        $name = $_POST["name"];
-        $age = $_POST["age"];
-        $phone = $_POST["phone"];
-        $email = $_POST["email"];
-        $address = $_POST["address"];
-        $question = $_POST["question"];
-        $gender = $_POST["gender"];
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+        $name = $_POST["name"] ?? '';
+        $age = $_POST["age"] ?? ''; 
+        $phone = $_POST["phone"] ?? '';
+        $email = $_POST["email"] ?? '';
+        $address = $_POST["address"] ?? '';
 
-        if (!preg_match("/^[ぁ-んァ-ヶ一-龥a-zA-Z]+$/u", $name)) {
-            echo "<p>名前: a</p>";
+        if (!preg_match("/^[ぁ-んァ-ヶ一-龥a-zA-Z]+$/u", $name))  {
+            echo "<p>名前はひらがな、カタカナ、漢字、英字のみ使用できます。</p>";
         }
 
-        if (!preg_match("/^[0-9]+$/", $age)) {
-            echo "<p>年齢: 10</p>";
+        if (!preg_match("/^[0-9]+$/", $age)|| $age < 0 || $age > 150) {
+            echo "<p>年齢は0から150の間で入力してください。</p>";
         }
 
-        if (!preg_match("/^[0-9]+$/", $phone)) {
-            echo "<p>電話番号: 123-456-2345</p>";
+        if (!preg_match("/^[0-9-]+$/", $phone)) {
+            echo "<p>電話番号は半角数字とハイフンのみ使用できます。</p>";
         }
 
         if (!preg_match("/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/", $email)) {
-            echo "<p>メールアドレス: a@gmail.com</p>";
+            echo "<p>メールアドレスの形式が正しくありません。</p>";
         }
 
-        if (!preg_match("/^[ぁ-んァ-ヶ一-龥a-zA-Z]+$/", $address)) {
-            echo "<p>住所: a</p>";
-        } 
-
-        if (!preg_match("/^[ぁ-んァ-ヶ一-龥a-zA-Z]+$/u", $question)) {
-            echo "<p>質問: a<p>";
+        if (!preg_match("/^[ぁ-んァ-ヶ一-龥a-zA-Z0-9\-ー\s]+$/", $address)) {
+            echo "<p>住所はひらがな、カタカナ、漢字、英字のみ使用できます。</p>";
+        } else {
+            echo "<p>名前: ". htmlspecialchars($name, ENT_QUOTES, 'UTF-8')."</p>";
+            echo "<p>年齢: ". htmlspecialchars($age, ENT_QUOTES, 'UTF-8')."</p>";
+            echo "<p>電話番号: ". htmlspecialchars($phone, ENT_QUOTES, 'UTF-8')."</p>";
+            echo "<p>メールアドレス: ". htmlspecialchars($email, ENT_QUOTES, 'UTF-8')."</p>";
+            echo "<p>住所: ". htmlspecialchars($address, ENT_QUOTES, 'UTF-8')."</p>";
         }
-
-        if (!preg_match("/^[ぁ-んァ-ヶ一-龥a-zA-Z]+$/u", $question)) {
-            echo "<p>性別: 男性<p>";
-        }
-    
     } else { 
         echo "<p>データが送信されていません。</p>";
     }
